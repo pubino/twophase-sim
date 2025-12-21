@@ -2,24 +2,21 @@ package twophase_animate;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.applet.*;
 import java.awt.image.*;
 import java.util.*;
 import java.io.*;
-import java.net.*;
 import java.text.*;
 
 import myutil.*;
 import myutil.Format;
 
-public class Simplex extends Applet implements ActionListener
+public class Simplex extends Panel implements ActionListener, SimApp
 {
     Button solveButton, stopButton;
     Choice ANIMATE;
     Choice FILENAME;
     TextField STRENGTH;
     TextArea outputArea;
-    URL codebase;
 
     SimplexCanvas ac;
 
@@ -29,11 +26,6 @@ public class Simplex extends Applet implements ActionListener
 
     public void init()
     {
-	try {
-	    codebase = getCodeBase();
-	} catch (NullPointerException e) {
-	    codebase = null;  // Running standalone
-	}
         setLayout(new FlowLayout(FlowLayout.LEFT));
         setBackground(Color.gray);
 
@@ -76,6 +68,10 @@ public class Simplex extends Applet implements ActionListener
 
         validate();
         setVisible(true);
+    }
+
+    public void start() {
+        // No-op for this simulation
     }
 
     void clearOutput() {
@@ -148,8 +144,6 @@ class SimplexCanvas extends Canvas implements Runnable
     int paint_flag=0;
     Graphics g;
 
-    URL codebase;
-
     public SimplexCanvas(Simplex parent)
     {
 	this.parent = parent;
@@ -164,7 +158,6 @@ class SimplexCanvas extends Canvas implements Runnable
 	animate_freq = parent.ANIMATE.getSelectedItem();
 	strength = SL.atof(parent.STRENGTH.getText());
 	filename = parent.FILENAME.getSelectedItem();
-	codebase = parent.codebase;
 
         genprob(strength, filename);
 
@@ -298,12 +291,10 @@ class SimplexCanvas extends Canvas implements Runnable
 
        DataInputStream in;
        try {
-           // Try loading from classpath first (for JAR deployment)
+           // Load from classpath (for JAR deployment)
            InputStream is = getClass().getResourceAsStream("/twophase_animate/" + filename);
            if (is == null) {
-               // Fall back to URL loading (for applet deployment)
-               URL url = new URL(codebase + "data/" + filename);
-               is = url.openStream();
+               throw new IOException("Resource not found: /twophase_animate/" + filename);
            }
            in = new DataInputStream(is);
        }
