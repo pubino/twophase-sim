@@ -1,6 +1,6 @@
 # Two-Phase Simplex Visualization
 
-Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#twophase-sim).
 
 A Java application for visualizing the two-phase simplex algorithm applied to structural optimization problems developed by Prof. Robert Vanderbei, Princeton University.
 
