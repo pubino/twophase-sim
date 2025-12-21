@@ -100,7 +100,3 @@ The structural optimization problem is formulated as a linear program where:
 - **Constraints**: Equilibrium equations at each node, stress limits
 
 The two-phase simplex method solves this LP while the visualization shows the structure evolving toward the optimal design.
-
-## License
-
-Based on original work by Robert Vanderbei, Princeton University.
