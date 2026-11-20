@@ -1,5 +1,21 @@
 # Two-Phase Simplex Visualization
 
+[Run in your browser](https://pubino.github.io/twophase-sim/).
+
+The browser port uses the eight original structure files and preserves
+the Java solver's pivot rules and ordered sparse basis updates.
+The stage display tracks the Phase I feasibility search and Phase II
+optimization. All eight supplied trusses start with a feasible slack
+basis, so they move directly to Phase II. Fast playback advances one
+frame per m pivots, where m is the number of balance equations.
+The seed can replay a basis sequence. Step advances one pivot.
+
+Preview with `docker-compose up --build preview` on http://localhost:8000.
+Run the Java comparison, Python checks, and Chromium tests with
+`docker-compose run --build --rm test`. Run the JavaScript checks with
+`docker-compose run --build --rm js-check`.
+
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#twophase-sim).
 
 A Java application for visualizing the two-phase simplex algorithm applied to structural optimization problems developed by Prof. Robert Vanderbei, Princeton University.
@@ -9,7 +25,7 @@ A Java application for visualizing the two-phase simplex algorithm applied to st
 This application demonstrates the two-phase simplex method for solving linear programming problems, specifically applied to truss structure optimization. The visualization shows how the algorithm iteratively finds the optimal structural design by adjusting member strengths.
 
 The two-phase simplex method:
-1. **Phase I**: Finds a basic feasible solution by minimizing artificial variables
+1. **Phase I**: Uses dual simplex pivots to find a feasible basis
 2. **Phase II**: Optimizes the objective function starting from the feasible solution
 
 ## Features

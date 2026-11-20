@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Two-Phase Simplex</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><a href="https://pubino.github.io/vanderbei-apps/#twophase-sim">Vanderbei’s applications</a> · Princeton University</p>
+      <h1>Two-Phase Simplex</h1>
+      <p class="intro">Step through the truss optimizer from a feasible basis. The supplied examples already have a feasible slack basis, so their first pivot is in Phase II.</p>
+    </header>
+    <section class="panel" aria-labelledby="plot-title">
+      <h2 id="plot-title">Structure</h2>
+      <div class="viewer">
+        <div>
+          <canvas id="plot" width="740" height="610" role="img" aria-label="Truss with supports, applied loads, and member forces"></canvas>
+          <ul class="key" aria-label="Diagram legend">
+            <li><span class="tension"></span>Tension</li>
+            <li><span class="compression"></span>Compression</li>
+            <li><span class="support"></span>Support</li>
+            <li><span class="load"></span>Applied load</li>
+          </ul>
+          <dl class="facts">
+            <div><dt>Pivot</dt><dd id="iteration">—</dd></div>
+            <div><dt>Material weight</dt><dd id="weight">—</dd></div>
+            <div><dt>Solver stage</dt><dd id="phase">—</dd></div>
+            <div><dt>Max balance residual</dt><dd id="residual">—</dd></div>
+          </dl>
+        </div>
+        <form id="settings">
+          <fieldset id="inputs" disabled>
+            <legend>Optimization</legend>
+            <label class="field" for="preset">Structure file</label>
+            <select id="preset" data-initial>
+              <option value="house">House</option>
+              <option value="struct1">Structure 1</option>
+              <option value="struct6">Structure 6</option>
+              <option value="struct6a">Structure 6a</option>
+              <option value="struct8">Structure 8</option>
+              <option value="bridge">Bridge</option>
+              <option value="bridge2">Bridge 2</option>
+              <option value="bridge3">Bridge 3</option>
+            </select>
+            <label class="field">Seed<input id="seed" data-initial type="number" min="0" max="4294967295" step="1" value="42" required></label>
+          </fieldset>
+          <div class="actions">
+            <button id="play" type="button" disabled>Start</button>
+            <button id="step" type="button" class="secondary" disabled>Step</button>
+            <button id="reset" type="button" class="secondary" disabled>Reset</button>
+          </div>
+          <label class="field display" for="cadence">Playback</label>
+          <select id="cadence">
+            <option value="1">Every pivot</option>
+            <option value="fast" title="m is the number of balance equations">Every m-th pivot</option>
+          </select>
+          <label class="field display">Strength
+            <input id="strength" type="number" min="0.2" max="1000" step="any" value="10" aria-describedby="strength-hint">
+          </label>
+          <p id="strength-hint" class="hint">Strength adjusts the drawn member thickness. The seed repeats the Phase I perturbation.</p>
+          <p id="status" class="hint" role="status">Loading the Python engine…</p>
+          <p id="error" role="alert" hidden></p>
+          <button id="retry" class="secondary" type="button" hidden>Reload</button>
+        </form>
+      </div>
+      <details id="force-details">
+        <summary>Member forces</summary>
+        <table aria-label="Forces by truss member">
+          <thead><tr><th scope="col">Member</th><th scope="col">Net force</th></tr></thead>
+          <tbody id="forces"></tbody>
+        </table>
+      </details>
+    </section>
+    <footer>
+      <p>Based on Robert Vanderbei’s original Java application. Python runs in your browser via
+        <a href="https://pyodide.org/">Pyodide</a>. <a href="https://github.com/pubino/twophase-sim">Source on GitHub</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
